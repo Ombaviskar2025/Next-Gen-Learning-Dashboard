@@ -1,5 +1,6 @@
 import Sidebar from "@/components/dashboard/Sidebar";
 import MobileNav from "@/components/dashboard/MobileNav";
+import Link from "next/link";
 import { Search, Bell } from "lucide-react";
 
 export default function DashboardLayout({
@@ -25,13 +26,19 @@ export default function DashboardLayout({
             />
           </div>
           <div className="flex items-center gap-3 ml-4">
-            <button className="relative w-9 h-9 rounded-xl bg-bg-elevated border border-border-subtle flex items-center justify-center text-white/40 hover:text-white/80 transition-colors cursor-pointer">
+            <Link
+              href="/dashboard/notifications"
+              className="relative w-9 h-9 rounded-xl bg-bg-elevated border border-border-subtle flex items-center justify-center text-white/40 hover:text-white/80 transition-colors cursor-pointer"
+            >
               <Bell className="w-4 h-4" />
               <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-accent-cyan" />
-            </button>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-violet flex items-center justify-center text-sm font-bold text-bg-base cursor-pointer select-none">
+            </Link>
+            <Link
+              href="/dashboard/profile"
+              className="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-violet flex items-center justify-center text-sm font-bold text-bg-base cursor-pointer select-none"
+            >
               A
-            </div>
+            </Link>
           </div>
         </header>
 

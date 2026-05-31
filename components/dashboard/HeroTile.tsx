@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Flame, Calendar, Clock } from "lucide-react";
 
@@ -75,70 +76,74 @@ export default function HeroTile({ name, streak }: HeroTileProps) {
         </div>
 
         {/* Right: Streak indicator */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 20 }}
-          className="flex-shrink-0 flex flex-col items-center gap-1 bg-bg-elevated/80 backdrop-blur-sm border border-border rounded-2xl p-5"
-        >
+        <Link href="/dashboard/achievements" className="block relative z-25 hover:scale-[1.02] transition-transform duration-200 cursor-pointer">
           <motion.div
-            animate={{ scale: [1, 1.08, 1] }}
-            transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-            className="w-12 h-12 rounded-full bg-gradient-to-br from-accent-amber to-accent-rose flex items-center justify-center shadow-lg"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.4, type: "spring", stiffness: 200, damping: 20 }}
+            className="flex-shrink-0 flex flex-col items-center gap-1 bg-bg-elevated/80 backdrop-blur-sm border border-border rounded-2xl p-5 hover:border-accent-amber/40 transition-colors"
           >
-            <Flame className="w-6 h-6 text-white" fill="currentColor" />
-          </motion.div>
-          <span className="text-3xl font-display text-white leading-none mt-1">
-            {streak}
-          </span>
-          <span className="text-xs font-mono text-white/40 uppercase tracking-widest">
-            Day Streak
-          </span>
+            <motion.div
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+              className="w-12 h-12 rounded-full bg-gradient-to-br from-accent-amber to-accent-rose flex items-center justify-center shadow-lg"
+            >
+              <Flame className="w-6 h-6 text-white" fill="currentColor" />
+            </motion.div>
+            <span className="text-3xl font-display text-white leading-none mt-1">
+              {streak}
+            </span>
+            <span className="text-xs font-mono text-white/40 uppercase tracking-widest">
+              Day Streak
+            </span>
 
-          {/* Streak mini-graph */}
-          <div className="flex gap-1 mt-2">
-            {Array.from({ length: 7 }).map((_, i) => {
-              // Deterministic height based on index i to prevent hydration mismatch
-              const height = ((i * 7 + 11) % 21) + 8;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ scaleY: 0 }}
-                  animate={{ scaleY: 1 }}
-                  transition={{ delay: 0.5 + i * 0.05 }}
-                  className="w-2 rounded-sm origin-bottom"
-                  style={{
-                    height: `${height}px`,
-                    background:
-                      i < streak % 7
-                        ? "linear-gradient(to top, #f59e0b, #f43f5e)"
-                        : "rgba(255,255,255,0.1)",
-                  }}
-                />
-              );
-            })}
-          </div>
-        </motion.div>
+            {/* Streak mini-graph */}
+            <div className="flex gap-1 mt-2">
+              {Array.from({ length: 7 }).map((_, i) => {
+                // Deterministic height based on index i to prevent hydration mismatch
+                const height = ((i * 7 + 11) % 21) + 8;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ scaleY: 0 }}
+                    animate={{ scaleY: 1 }}
+                    transition={{ delay: 0.5 + i * 0.05 }}
+                    className="w-2 rounded-sm origin-bottom"
+                    style={{
+                      height: `${height}px`,
+                      background:
+                        i < streak % 7
+                          ? "linear-gradient(to top, #f59e0b, #f43f5e)"
+                          : "rgba(255,255,255,0.1)",
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </motion.div>
+        </Link>
       </div>
 
       {/* Bottom status bar */}
-      <div className="relative z-10 px-6 md:px-8 py-3 border-t border-border-subtle flex items-center gap-6">
-        <div className="flex items-center gap-2 text-xs text-white/40 font-mono">
-          <Clock className="w-3 h-3" />
-          <span>2h 34m studied today</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-24 h-1 rounded-full bg-white/10 overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "65%" }}
-              transition={{ delay: 0.6, duration: 1, ease: "easeOut" }}
-              className="h-full rounded-full bg-gradient-to-r from-accent-cyan to-accent-blue"
-            />
+      <Link href="/dashboard/progress" className="block relative z-25">
+        <div className="px-6 md:px-8 py-3 border-t border-border-subtle flex items-center gap-6 hover:bg-white/5 transition-colors cursor-pointer">
+          <div className="flex items-center gap-2 text-xs text-white/40 font-mono">
+            <Clock className="w-3 h-3" />
+            <span>2h 34m studied today</span>
           </div>
-          <span className="text-xs font-mono text-white/40">65% daily goal</span>
+          <div className="flex items-center gap-2">
+            <div className="w-24 h-1 rounded-full bg-white/10 overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: "65%" }}
+                transition={{ delay: 0.6, duration: 1, ease: "easeOut" }}
+                className="h-full rounded-full bg-gradient-to-r from-accent-cyan to-accent-blue"
+              />
+            </div>
+            <span className="text-xs font-mono text-white/40">65% daily goal</span>
+          </div>
         </div>
-      </div>
+      </Link>
     </article>
   );
 }
