@@ -30,7 +30,7 @@ const learningMilestones = [
 ];
 
 export default function ProgressPage() {
-  const totalHours = weeklyStudyData.reduce((acc, curr) => acc + curr.hours, 0).toFixed(1);
+  const totalHours = weeklyStudyData.reduce((acc, curr) => acc + curr.hours, 0);
   const maxHours = Math.max(...weeklyStudyData.map((d) => d.hours));
 
   return (
@@ -52,7 +52,7 @@ export default function ProgressPage() {
       {/* Summary grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Total Study Time", value: `${totalHours}h`, sub: "+3.2h vs last week", icon: Clock, color: "text-accent-cyan" },
+          { label: "Total Study Time", value: `${totalHours.toFixed(1)}h`, sub: "+3.2h vs last week", icon: Clock, color: "text-accent-cyan" },
           { label: "Avg. Weekly Score", value: "94%", sub: "Top 2% of cohort", icon: Star, color: "text-accent-amber" },
           { label: "Lessons Completed", value: "27", sub: "3 remaining this week", icon: CheckCircle, color: "text-accent-emerald" },
           { label: "XP Progress", value: "Level 14", sub: "180 XP to Level 15", icon: Zap, color: "text-accent-violet" },
@@ -126,7 +126,7 @@ export default function ProgressPage() {
 
           <div className="flex items-center justify-between mt-4 text-xs text-white/35 font-mono">
             <span>Average: {(totalHours / 7).toFixed(1)}h / day</span>
-            <span>Total Study: {totalHours}h completed</span>
+            <span>Total Study: {totalHours.toFixed(1)}h completed</span>
           </div>
         </motion.div>
 
