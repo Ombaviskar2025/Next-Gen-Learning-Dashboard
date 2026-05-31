@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Settings, Bell, Palette, Shield, Sliders, Check, HelpCircle, Save } from "lucide-react";
 
@@ -17,8 +17,38 @@ export default function SettingsPage() {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
 
+  // Sync settings from localStorage on mount (client-side only)
+  useEffect(() => {
+    const saved = localStorage.getItem("nexus-app-settings");
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.emailAlerts !== undefined) setEmailAlerts(parsed.emailAlerts);
+        if (parsed.pushNotifs !== undefined) setPushNotifs(parsed.pushNotifs);
+        if (parsed.streakReminders !== undefined) setStreakReminders(parsed.streakReminders);
+        if (parsed.stiffness !== undefined) setStiffness(parsed.stiffness);
+        if (parsed.noiseOverlay !== undefined) setNoiseOverlay(parsed.noiseOverlay);
+        if (parsed.privateProfile !== undefined) setPrivateProfile(parsed.privateProfile);
+      } catch (err) {
+        console.error("Failed to load settings:", err);
+      }
+    }
+  }, []);
+
   const handleSave = () => {
     setSaving(true);
+    
+    // Save to localStorage
+    const settingsObj = {
+      emailAlerts,
+      pushNotifs,
+      streakReminders,
+      stiffness,
+      noiseOverlay,
+      privateProfile,
+    };
+    localStorage.setItem("nexus-app-settings", JSON.stringify(settingsObj));
+
     setTimeout(() => {
       setSaving(false);
       setSuccess(true);

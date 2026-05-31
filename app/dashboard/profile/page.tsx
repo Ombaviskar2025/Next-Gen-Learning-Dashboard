@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { User, Mail, Award, BookOpen, Clock, ShieldCheck, Check, Sparkles } from "lucide-react";
 
@@ -20,9 +20,24 @@ export default function ProfilePage() {
   const [form, setForm] = useState({ ...profile });
   const [success, setSuccess] = useState(false);
 
+  // Sync state from localStorage on mount (client-side only)
+  useEffect(() => {
+    const saved = localStorage.getItem("nexus-student-profile");
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        setProfile(parsed);
+        setForm(parsed);
+      } catch (err) {
+        console.error("Failed to load profile:", err);
+      }
+    }
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setProfile({ ...form });
+    localStorage.setItem("nexus-student-profile", JSON.stringify(form));
     setEditing(false);
     setSuccess(true);
     setTimeout(() => setSuccess(false), 3000);
